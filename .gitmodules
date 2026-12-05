@@ -1,0 +1,8 @@
+[submodule "memofun-api"]
+	path = memofun-api
+	url = git@github.com-explorykod:ExploryKod/memofun-api.git
+	branch = main
+[submodule "memofun-front"]
+	path = memofun-front
+	url = git@github.com-explorykod:ExploryKod/memofun-front.git
+	branch = main
