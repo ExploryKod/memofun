@@ -42,6 +42,9 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
   not checked (`resources:` is only for links verified by the user or opened and checked).
 - If the transcript looks wrong, **do not repeat the error and do not silently correct it**: leave the point out
   of the course and tell the user.
+- If a lesson **goes against another lesson** (or a verified source), **say it clearly** to the learner: in the
+  course, a `pitfall` starting with `**Contradiction**:` that names the other lesson and says which to follow; in
+  the quiz, a question or `help` built on the contradiction. Tell the user too.
 
 ## Quizzes
 
