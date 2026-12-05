@@ -21,7 +21,8 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
   - `<name>.course.yaml`: the course;
   - `assets/`: images of the courses of this folder.
 - **Every folder has an `index.yaml`**: `title`, optional `subtitle`, `order`, optional `display`
-  (`title` | `fold` | `subtitle`: how the welcome page shows it; default by depth), and `quizzes` (quiz ids in
+  (`title` | `fold` | `subtitle`: how the welcome page shows it; default by depth), optional `color` (default color
+  of the quizzes below; a quiz `color` wins; blue | purple | teal | orange | pink), and `quizzes` (quiz ids in
   lesson order; no `quizzes` in a folder that only has sub-folders). These titles are the single source for the
   welcome page groups and the breadcrumbs.
 - Quiz ids and `order`: as the program's `structure` says (IT Support: `it-support-c{course}-m{module}-{slug}`,
@@ -46,7 +47,8 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
 - **Right answers come from the transcript.** Wrong answers (distractors) may be invented; they must be clearly
   wrong according to the transcript.
 - Every answer has a `help` explanation (memo markup: `**bold**`, `==key term==`, `++right++`, `--wrong--`,
-  `- ` bullets, `> ` tip).
+  `- ` bullets, `> ` tip). `--text--` is drawn **struck through in red**: only for something false (a wrong
+  answer, a misconception). To stress a true point, even in a `pitfall`, use `**bold**`.
 - **Outside facts are allowed only in `help`, always with `sources`** (declared once per quiz file). No unsourced
   outside claim anywhere.
 - **Quiz titles begin with a capital letter** and stay short: the group titles (`index.yaml`) give the context
