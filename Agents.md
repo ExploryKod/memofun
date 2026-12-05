@@ -35,6 +35,9 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
 - A course says **only what its transcript says**, written **in the transcript's language**.
 - Allowed: rephrasing, sections, tables, diagrams, mnemonics and summaries as **memory aids**, and examples
   **taken from the transcript**.
+- **Visual first** (the user is a visual learner): a course must be better than the video. Every section opens
+  with a visual (`diagram` flow / cycle / layers / tree, `compare` table or `steps`), then short text, the
+  `pitfall` and a `mnemonic` where useful. Avoid long paragraphs.
 - Not allowed: facts from outside the transcript, invented examples presented as course content, links you have
   not checked (`resources:` is only for links verified by the user or opened and checked).
 - If the transcript looks wrong, **do not repeat the error and do not silently correct it**: leave the point out
@@ -42,11 +45,14 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
 
 ## Quizzes
 
-- `mode: memo`, about 4 themes of 4 to 6 questions, usually 4 answers per question (one correct, unless the
-  question is meant to have several).
+- `mode: memo`, **6 to 8 questions per lesson, 2 themes at most**, usually 4 answers per question. Few but
+  hard: only important concepts someone could get wrong after one viewing (a nuance, a trade-off, a "why", a
+  trap the transcript points out). **No obvious or common-sense question.**
+- About **half "check all that apply"** (`multiple: true`), half single choice; at least a third are scenarios.
 - **Right answers come from the transcript.** Wrong answers (distractors) may be invented; they must be clearly
   wrong according to the transcript.
-- Every answer has a `help` explanation (memo markup: `**bold**`, `==key term==`, `++right++`, `--wrong--`,
+- A `help` explanation **only when it adds something** (the reason, the nuance, the link to another idea, why a
+  tempting answer is wrong). No `help` that only repeats the answer (memo markup: `**bold**`, `==key term==`, `++right++`, `--wrong--`,
   `- ` bullets, `> ` tip). `--text--` is drawn **struck through in red**: only for something false (a wrong
   answer, a misconception). To stress a true point, even in a `pitfall`, use `**bold**`.
 - **Outside facts are allowed only in `help`, always with `sources`** (declared once per quiz file). No unsourced
