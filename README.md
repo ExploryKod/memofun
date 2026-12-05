@@ -1,4 +1,4 @@
-# memofun
+# Memofun
 
 A personal quiz and memorization tool. Courses and quizzes are written as YAML files, built from the original
 lesson texts (video transcripts, readings), and played in a web app made to **revise**, not only to test:
