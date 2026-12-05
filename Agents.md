@@ -45,7 +45,7 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
 
 ## Quizzes
 
-- `mode: memo`, **6 to 8 questions per lesson, 2 themes at most**, usually 4 answers per question. Few but
+- `mode: memo`, **4 to 6 questions per lesson (fewer for a short lesson), 2 themes at most**, usually 4 answers per question. Few but
   hard: only important concepts someone could get wrong after one viewing (a nuance, a trade-off, a "why", a
   trap the transcript points out). **No obvious or common-sense question.**
 - About **half "check all that apply"** (`multiple: true`), half single choice; at least a third are scenarios.
