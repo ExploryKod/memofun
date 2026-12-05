@@ -6,16 +6,28 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
 
 ## Content structure
 
-- **One quiz = one video.** Its files sit together in the module folder, with the same base name:
-  - `<name>.raw.txt`: the video transcript, **saved verbatim** (never edited, never "fixed");
+- **The `index.yaml` files are the source of truth for the structure**, which differs from one program
+  (certificate) to another. **Before adding content, read the program's top `index.yaml`**: its optional
+  `structure` gives the folder `levels` (quizzes sit in the last one), the `lessons` kinds, the `quizId` pattern
+  and the `order` convention. Follow it; `content:check` warns when content doesn't. Without `structure`, nothing
+  is enforced (examples, test content): follow the existing folders.
+- Example, Google IT Support (`content/it-support/index.yaml`): levels course › module › sub-module, e.g.
+  `c5-it-security/m6-company-culture-for-security/s1-risk-in-the-workplace/`; sub-module folders are
+  `s<n>-<slug>`.
+- **One quiz = one lesson** (a video, a reading…). Its files sit together in the lesson folder (last level), with
+  the same base name:
+  - `<name>.raw.txt`: the video transcript or the reading text, **saved verbatim** (never edited, never "fixed");
   - `<name>.quiz.yaml`: the quiz;
   - `<name>.course.yaml`: the course;
   - `assets/`: images of the courses of this folder.
-- **Every folder has an `index.yaml`**: `title`, optional `subtitle`, `order`, and `quizzes` (quiz ids in video
-  order). These titles are the single source for the welcome page groups and the breadcrumbs. Example path:
-  `content/it-support/c5-it-security/m6-company-culture-for-security/`.
-- Quiz ids: `<program>-c<course>-m<module>-<slug>`, e.g. `it-support-c5-m6-privacy-policy`.
-  Quiz `order`: course × 1000 + module × 10 + lesson (e.g. 5063).
+- **Every folder has an `index.yaml`**: `title`, optional `subtitle`, `order`, optional `display`
+  (`title` | `fold` | `subtitle`: how the welcome page shows it; default by depth), and `quizzes` (quiz ids in
+  lesson order; no `quizzes` in a folder that only has sub-folders). These titles are the single source for the
+  welcome page groups and the breadcrumbs.
+- Quiz ids and `order`: as the program's `structure` says (IT Support: `it-support-c{course}-m{module}-{slug}`,
+  no sub-module in the id; order course × 1000 + module × 100 + sub-module × 10 + lesson, e.g. 5614).
+  **Never change a quiz or question id** once published, even when files move or a structure changes: saved
+  errors depend on them.
 
 ## Courses: strictly from the transcript
 
@@ -39,6 +51,32 @@ submodules of this repository. Quizzes and courses are YAML files in `memofun-ap
   outside claim anywhere.
 - **Quiz titles begin with a capital letter** and stay short: the group titles (`index.yaml`) give the context
   ("Privacy policy", not "IT Security – Privacy policy").
+
+## Quizzes that train, not just test recognition
+
+Model: the official course tests ("Check all that apply", plausible wrong answers, applying the idea). Every quiz
+mixes these three kinds of questions:
+
+- **"Check all that apply"** (`multiple: true` on the question): use it whenever the transcript gives a list
+  (factors, tools, examples, steps, who/what/why…). One answer per item, each with its own `help`; at least one
+  right and one wrong answer (one right answer is allowed: the player must not tick the others). Without
+  `multiple`, a question has exactly one right answer.
+- **Distractors close to the truth**: a wrong answer must be tempting for someone who half-knows the course.
+  Best sources, in order:
+  1. a **true idea from the course that belongs elsewhere** (another objective, another tool, another step:
+     "a vulnerability scan" where the answer is "a penetration test"; a *target* where the answer is a *vector*);
+  2. a **near miss** of the right answer (too strong, too broad, wrong order, the opposite of a nuance the
+     transcript makes: "rarely encrypted" when it says "more commonly encrypted");
+  3. a plausible practice the transcript does not support.
+  Never an obviously absurd answer ("the cafeteria menu"). The right answer must not stand out by its length or
+  wording: keep all answers similar in length, or give `short` versions to **wrong answers too** (only an answer
+  with a `short` gets the expand badge, so a `short` on the right answer alone gives it away; `content:check`
+  warns).
+- **Apply, don't only recognize**: about one question in four is a short **scenario** (a log line, a request, a
+  scan result, two threats to rank) where the player applies the idea. The right answer still follows directly
+  from the transcript.
+- **Explanations** (`help`) say why each answer is right or wrong *from the transcript* (name the idea it really
+  belongs to for a near-truth distractor). Outside facts only with `sources`.
 
 ## YAML pitfalls
 
