@@ -115,17 +115,12 @@ Work happens in the submodules; the parent repository records which commit of ea
 
 1. Commit (on a feature branch, merged into `main`) in `memofun-api` and/or `memofun-front`.
 2. In the parent repository, commit the updated submodule pointers.
-3. Before pushing, check that the repositories holding course material are still private (the same check runs
-   at every `pnpm start`; it reports a problem if `memofun-api` or `memofun-front` is public):
+3. Push everything with one command. It first checks that the repositories holding course material are still
+   private (the same check runs at every `pnpm start`; it stops if `memofun-api` or `memofun-front` is public), then
+   pushes the submodules **first**, then the parent:
 
 ```sh
-bash scripts/check-private-repos.sh
-```
-
-4. Push the submodules **first**, then the parent:
-
-```sh
-git -C memofun-api push origin main && git -C memofun-front push origin main && git push
+bash push-on-main.sh
 ```
 
 To delete every branch except `main` on GitHub, in all three repositories (lists them and asks first):
