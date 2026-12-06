@@ -7,6 +7,18 @@ questions you got wrong.
 
 The first program in it is the **Google IT Support Professional Certificate** (course 5, IT Security).
 
+## Copyright notice
+
+The lesson texts this project is built from (video transcripts, readings, slides) belong to their authors
+(for example Google and IBM, through their Coursera courses). The courses, quizzes and images made from them
+are **not shared and not meant for public use**. They are kept **only locally, or behind an authentication system
+(a private GitHub repository)**, and serve **only my personal learning**: I already subscribe to the courses
+these materials come from, and this tool is a way to revise them more efficiently.
+
+- Never make a repository holding this material public, and never publish it (website, store, package, public
+  fork, shared bundle or app build).
+- The code, the format documentation and the examples written for this project are separate from that material.
+
 ## Repository layout
 
 This repository ties two projects together as git submodules:
