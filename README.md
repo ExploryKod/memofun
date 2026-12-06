@@ -18,6 +18,10 @@ these materials come from, and this tool is a way to revise them more efficientl
 - Never make a repository holding this material public, and never publish it (website, store, package, public
   fork, shared bundle or app build).
 - The code, the format documentation and the examples written for this project are separate from that material.
+- `pnpm start` in the API and in the front first runs [`scripts/check-private-repos.sh`](./scripts/check-private-repos.sh).
+  It asks GitHub (anonymously) whether `memofun-api` and `memofun-front` are private and prints
+  `OK - Copyright courses can stay on GitHub as the related repo is private`; if one of them is **public**, it
+  prints an error and **stops the start** until you make it private. Offline, it only warns.
 
 ## Repository layout
 
@@ -111,8 +115,8 @@ Work happens in the submodules; the parent repository records which commit of ea
 
 1. Commit (on a feature branch, merged into `main`) in `memofun-api` and/or `memofun-front`.
 2. In the parent repository, commit the updated submodule pointers.
-3. Before pushing, check that the repositories holding course material are still private (it asks GitHub
-   anonymously and reports a problem if `memofun-api` or `memofun-front` is public):
+3. Before pushing, check that the repositories holding course material are still private (the same check runs
+   at every `pnpm start`; it reports a problem if `memofun-api` or `memofun-front` is public):
 
 ```sh
 bash scripts/check-private-repos.sh
