@@ -25,7 +25,7 @@ stays outside git and the APK is never shared.
 ## Decisions
 
 - **The bundle is built locally and never pushed to GitHub.** It holds the course material (copyrighted, personal
-  use only, see the README notice), so it lives **outside every repository** (`../memofun-bundle`, configurable)
+  use only, see the README notice), so it lives **outside every repository** (`../../memofun-bundle` from `memofun-api`, i.e. next to the parent repository; configurable)
   and is only copied into the app build.
 - **Each content update = rebuild the APK** with Capacitor (the bundle is shipped inside the app).
 - **Later**: an "upload pack" feature to add quizzes and cards from the phone itself. The bundle is therefore made
@@ -57,7 +57,7 @@ stays outside git and the APK is never shared.
    (account on the API, this device otherwise).
 2. **Bundle format and generator** (`content:bundle` in `memofun-api`; also writes `manifest.json` with
    `schemaVersion`, `builtAt`, `quizCount`, `cardCount`): reuses `loadContent`, `loadCourses`,
-   `loadCatalog`, so the validation is the same as `content:check`. Output in `../memofun-bundle/`: one JSON
+   `loadCatalog`, so the validation is the same as `content:check`. Output in `../../memofun-bundle/` (outside the parent repository; the command refuses a folder inside a git repository): one JSON
    **pack per program** (`schemaVersion`, catalog, quizzes, memory cards). **No courses, no images.**
 3. **Bundle implementations of the services**, same public methods: catalog, memory cards, public quizzes
    (`CourseService` is not needed); `PracticeErrorsService` already uses the browser storage without an account.
