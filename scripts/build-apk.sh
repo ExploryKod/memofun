@@ -43,11 +43,12 @@ cp -r "$bundle/." "$front/src/assets/bundle/"
 
 step "Web build"
 rm -rf "$front/android/app/src/main/assets/public"
+build_number="$(cd "$front" && node scripts/write-build-info.js --print-build)"
 (cd "$front" && pnpm nx build)
 
 step "APK"
 (cd "$front" && pnpm exec cap sync android)
-(cd "$front/android" && ./gradlew assembleDebug)
+(cd "$front/android" && ./gradlew assembleDebug -PbuildNumber="$build_number")
 
 step "Checks"
 files="$(unzip -l "$apk")"
